@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Cosmétique - La beauté au naturel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #6BBF59;
+            --beige: #F5F5DC;
+            --brown: #A67B5B;
+            --white: #FFFFFF;
+            --dark-text: #333333;
+            --light-green: #E8F5E6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--white) 0%, var(--beige) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary-green);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--brown);
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            height: 600px;
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--beige) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--primary-green);
+            opacity: 0.1;
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--brown);
+            opacity: 0.1;
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--brown);
+            font-style: italic;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            background: var(--brown);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(107, 191, 89, 0.3);
+        }
+
+        /* Carousel */
+        .carousel {
+            margin: 4rem auto;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        .carousel-container {
+            position: relative;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: slideIn 0.5s ease;
+        }
+
+        .carousel-slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .carousel-caption h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-nav:hover {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .carousel-nav.prev {
+            left: 20px;
+        }
+
+        .carousel-nav.next {
+            right: 20px;
+        }
+
+        /* Section commune */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--brown);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Location Section */
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .location-info {
+            background: var(--light-green);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .location-info h3 {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .location-item:hover {
+            transform: translateX(10px);
+        }
+
+        .location-item i {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 400px;
+            background: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--primary-green);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3rem;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+        }
+
+        .timeline-date {
+            font-size: 2rem;
+            color: var(--primary-green);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--brown);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            top: 0;
+            box-shadow: 0 0 0 4px var(--primary-green);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        /* Suppliers Grid */
+        .suppliers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .supplier-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .supplier-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .supplier-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-green);
+        }
+
+        .supplier-card h3 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin: 0.2rem;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--light-green), var(--beige));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--primary-green);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: var(--light-green);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .contact-card i {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card:hover i {
+            color: var(--white);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--brown);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Sub-pages */
+        .subpage-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--brown);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .subpage-link:hover {
+            background: var(--primary-green);
+            transform: translateX(5px);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .offer-date {
+            color: var(--brown);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .store-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--light-green), var(--beige));
+            border-radius: 15px;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: var(--primary-green);
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-item {
+            background: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .benefit-item i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-green), var(--brown));
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            nav.active {
+                max-height: 400px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+            }
+
+            nav li {
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--beige);
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 4rem !important;
+                padding-right: 0 !important;
+                left: 0 !important;
+            }
+
+            .timeline-item .timeline-dot {
+                left: 20px !important;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                height: 500px;
+                margin-top: 80px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+
+            .carousel-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <div class="logo-text">
+                    <h1>Bio Cosmétique</h1>
+                    <p>La beauté au naturel, pour toute la famille</p>
+                </div>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" onclick="showPage('accueil')">Accueil</a></li>
+                    <li><a href="#" onclick="showPage('situation')">Situation</a></li>
+                    <li><a href="#" onclick="showPage('historique')">Historique</a></li>
+                    <li><a href="#" onclick="showPage('fournisseurs')">Fournisseurs</a></li>
+                    <li><a href="#" onclick="showPage('produits')">Produits</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Accueil -->
+    <div id="page-accueil" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Bio Cosmétique</h2>
+                <p>La beauté au naturel, pour toute la famille</p>
+                <a href="#" onclick="showPage('produits')" class="cta-button">Découvrir nos produits</a>
+            </div>
+        </section>
+
+        <div class="carousel">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #6BBF59, #A67B5B); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-spa" style="font-size: 10rem; color: rgba(255,255,255,0.3);"></i>
+                    </div>
+                    <div class="carousel-caption">
+                        <h3>Produits 100% Bio</h3>
+                        <p>Des cosmétiques naturels certifiés pour toute la famille</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #F5F5DC, #E8F5E6); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-store" style="font-size: 10rem; color: rgba(107,191,89,0.3);"></i>
+                    </div>
+                    <div class="carousel-caption">
+                        <h3>Notre Magasin</h3>
+                        <p>Un espace chaleureux et accueillant au cœur de Castres</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #A67B5B, #6BBF59); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-smile" style="font-size: 10rem; color: rgba(255,255,255,0.3);"></i>
+                    </div>
+                    <div class="carousel-caption">
+                        <h3>Clients Satisfaits</h3>
+                        <p>Votre satisfaction est notre priorité depuis 2020</p>
+                    </div>
+                </div>
+                <button class="carousel-nav prev" onclick="changeSlide(-1)">❮</button>
+                <button class="carousel-nav next" onclick="changeSlide(1)">❯</button>
+            </div>
+        </div>
+
+        <section style="text-align: center;">
+            <a href="#" onclick="showPage('anciennes-offres')" class="subpage-link">
+                <i class="fas fa-tag"></i> Voir nos anciennes offres
+            </a>
+        </section>
+    </div>
+
+    <!-- Page Situation -->
+    <div id="page-situation" class="page-content hidden">
+        <section>
+            <h2>Notre Situation Géographique</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Retrouvez-nous à Castres</h3>
+                    <div class="location-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Adresse</strong><br>
+                            15 Rue de l'Écologie<br>
+                            81100 Castres
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Horaires</strong><br>
+                            Lun-Sam: 9h-19h<br>
+                            Dimanche: Fermé
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-parking"></i>
+                        <div>
+                            <strong>Parking</strong><br>
+                            Parking gratuit à proximité
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d92533.68481484265!2d2.1760285!3d43.6055068!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12aeb0ad02c3e18d%3A0x406f69c2f4469f0!2s81100%20Castres!5e0!3m2!1sfr!2sfr!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" onclick="showPage('experience-castres')" class="subpage-link">
+                    <i class="fas fa-heart"></i> Découvrir l'expérience Bio Cosmétique
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page Historique -->
+    <div id="page-historique" class="page-content hidden">
+        <section>
+            <h2>Notre Histoire</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020</div>
+                        <h3>Création du magasin</h3>
+                        <p>Bio Cosmétique ouvre ses portes à Castres avec une vision claire : proposer des cosmétiques naturels et bio pour toute la famille. Notre engagement envers la qualité et l'environnement fait de nous une référence locale dès le départ.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2021</div>
+                        <h3>Réseau de producteurs locaux</h3>
+                        <p>Nous tissons des liens solides avec un réseau de producteurs bio locaux et équitables. Cette collaboration nous permet de proposer des produits encore plus authentiques, traçables et respectueux de l'environnement, tout en soutenant l'économie locale.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page Fournisseurs -->
+    <div id="page-fournisseurs" class="page-content hidden">
+        <section>
+            <h2>Nos Fournisseurs de Confiance</h2>
+            <div class="suppliers-grid">
+                <div class="supplier-card">
+                    <div class="supplier-logo">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Nature Bio</h3>
+                    <p>Leader français des cosmétiques biologiques certifiés. Tous les produits sont issus de l'agriculture biologique et formulés sans ingrédients controversés.</p>
+                    <div>
+                        <span class="badge">Bio certifié</span>
+                        <span class="badge">Made in France</span>
+                        <span class="badge">Vegan</span>
+                    </div>
+                </div>
+                <div class="supplier-card">
+                    <div class="supplier-logo">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Éco-Beauté</h3>
+                    <p>Spécialiste des soins naturels pour bébés et enfants. Des formules douces et hypoallergéniques testées dermatologiquement.</p>
+                    <div>
+                        <span class="badge">Cruelty-free</span>
+                        <span class="badge">Bio</span>
+                        <span class="badge">Hypoallergénique</span>
+                    </div>
+                </div>
+                <div class="supplier-card">
+                    <div class="supplier-logo">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Pure Origine</h3>
+                    <p>Cosmétiques équitables et éthiques. Partenariats directs avec des producteurs du monde entier dans le respect des communautés locales.</p>
+                    <div>
+                        <span class="badge">Commerce équitable</span>
+                        <span class="badge">Bio</span>
+                        <span class="badge">Éthique</span>
+                    </div>
+                </div>
+                <div class="supplier-card">
+                    <div class="supplier-logo">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Terroir Vert</h3>
+                    <p>Producteur local du Tarn spécialisé dans les huiles végétales et les extraits de plantes bio. Circuit court et qualité garantie.</p>
+                    <div>
+                        <span class="badge">Local</span>
+                        <span class="badge">Bio certifié</span>
+                        <span class="badge">Artisanal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page Produits -->
+    <div id="page-produits" class="page-content hidden">
+        <section>
+            <h2>Nos Gammes de Produits</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="showPage('gamme-femme')">
+                    <div class="product-image">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gamme Femme</h3>
+                        <p>Soins du visage, maquillage naturel, et produits de beauté bio pour sublimer votre peau naturellement.</p>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showPage('gamme-homme')">
+                    <div class="product-image">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gamme Homme</h3>
+                        <p>Soins de rasage, entretien de la barbe, et hydratation adaptés aux besoins spécifiques des hommes.</p>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showPage('gamme-enfant')">
+                    <div class="product-image">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gamme Enfant</h3>
+                        <p>Shampoings doux, gels douche naturels et soins délicats formulés pour les peaux sensibles des enfants.</p>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showPage('gamme-bebe')">
+                    <div class="product-image">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gamme Bébé</h3>
+                        <p>Crèmes protectrices, lingettes bio et soins ultra-doux pour la peau fragile des tout-petits.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page Contact -->
+    <div id="page-contact" class="page-content hidden">
+        <section>
+            <h2>Contactez-nous</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p><a href="mailto:contact@cessbio.fr" style="color: inherit; text-decoration: none;">contact@cessbio.fr</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Téléphone</h3>
+                    <p><a href="tel:0563001122" style="color: inherit; text-decoration: none;">05 63 00 11 22</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Adresse</h3>
+                    <p>15 Rue de l'Écologie<br>81100 Castres</p>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sous-page: Anciennes Offres -->
+    <div id="page-anciennes-offres" class="page-content hidden">
+        <section>
+            <h2>Nos Anciennes Offres</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-date"><i class="fas fa-calendar"></i> Septembre 2024</div>
+                    <h3>Rentrée Bio</h3>
+                    <p>-20% sur toute la gamme enfant pour une rentrée naturelle et saine. Produits doux et respectueux pour accompagner vos enfants.</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-date"><i class="fas fa-calendar"></i> Juillet 2024</div>
+                    <h3>Soleil d'Été</h3>
+                    <p>-15% sur les crèmes solaires bio et les soins après-soleil. Protection naturelle pour toute la famille pendant les vacances.</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-date"><i class="fas fa-calendar"></i> Mars 2024</div>
+                    <h3>Fête des Mères</h3>
+                    <p>Coffrets cadeaux spéciaux avec nos meilleurs produits de la gamme femme. Idées cadeaux naturelles et élégantes.</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-date"><i class="fas fa-calendar"></i> Décembre 2023</div>
+                    <h3>Noël Naturel</h3>
+                    <p>Offre spéciale sur nos coffrets cadeaux bio. Des idées présents écologiques et raffinées pour les fêtes de fin d'année.</p>
+                </div>
+            </div>
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--primary-green); margin-bottom: 1.5rem;">Événements en Magasin</h3>
+                <div class="offers-grid">
+                    <div class="offer-card" style="border-left-color: var(--brown);">
+                        <h3><i class="fas fa-users"></i> Atelier Cosmétiques Maison</h3>
+                        <p>Ateliers mensuels pour apprendre à fabriquer vos propres cosmétiques naturels. Convivialité et partage de savoir-faire.</p>
+                    </div>
+                    <div class="offer-card" style="border-left-color: var(--brown);">
+                        <h3><i class="fas fa-gift"></i> Journées Découverte</h3>
+                        <p>Démonstrations de produits, conseils personnalisés et dégustations de tisanes bio dans une ambiance chaleureuse.</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" onclick="showPage('accueil')" class="subpage-link">
+                    <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sous-page: Expérience Castres -->
+    <div id="page-experience-castres" class="page-content hidden">
+        <section>
+            <h2>Castres, une Expérience Client Unique</h2>
+            <div class="store-image">
+                <i class="fas fa-store-alt"></i>
+            </div>
+            <div style="max-width: 900px; margin: 2rem auto; text-align: center;">
+                <h3 style="color: var(--primary-green); font-size: 1.8rem; margin-bottom: 1.5rem;">
+                    Bienvenue dans votre boutique nature
+                </h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Au cœur de la belle ville de Castres, Bio Cosmétique vous accueille dans un espace chaleureux et élégant, 
+                    pensé pour votre bien-être. Notre boutique allie modernité et authenticité, avec un décor naturel en bois, 
+                    des plantes vertes et une ambiance apaisante qui reflète nos valeurs.
+                </p>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <i class="fas fa-leaf"></i>
+                    <h4>100% Bio</h4>
+                    <p>Tous nos produits sont certifiés biologiques</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-recycle"></i>
+                    <h4>Éco-responsable</h4>
+                    <p>Emballages recyclables et démarche zéro déchet</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Circuit Court</h4>
+                    <p>Producteurs locaux et français privilégiés</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-heart"></i>
+                    <h4>Conseil Personnalisé</h4>
+                    <p>Équipe experte à votre écoute</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Commerce Équitable</h4>
+                    <p>Partenariats éthiques et durables</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-paw"></i>
+                    <h4>Cruelty-Free</h4>
+                    <p>Aucun test sur les animaux</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-size: 1.2rem; color: var(--brown); font-style: italic;">
+                    "Notre mission : rendre la beauté naturelle accessible à tous, dans le respect de l'environnement et des producteurs."
+                </p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" onclick="showPage('situation')" class="subpage-link">
+                    <i class="fas fa-arrow-left"></i> Retour à la situation
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sous-page: Gamme Femme -->
+    <div id="page-gamme-femme" class="page-content hidden">
+        <section>
+            <h2><i class="fas fa-female"></i> Gamme Femme</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFE5E5, #FFF0F0);">
+                        <i class="fas fa-tint" style="color: #FF6B9D;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Soins du Visage</h3>
+                        <p>Crèmes hydratantes, sérums anti-âge, nettoyants doux. Formules bio enrichies en actifs naturels pour une peau éclatante.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Anti-âge naturel</span>
+                            <span class="badge">Hydratation intense</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFD6E8, #FFF0F7);">
+                        <i class="fas fa-magic" style="color: #D946A8;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Maquillage Naturel</h3>
+                        <p>Rouges à lèvres, fards à paupières, mascaras bio. Des couleurs vibrantes sans compromis sur la naturalité.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Pigments naturels</span>
+                            <span class="badge">Longue tenue</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #E5F5FF, #F0F8FF);">
+                        <i class="fas fa-hand-holding-water" style="color: #4A9FD8;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Soins du Corps</h3>
+                        <p>Laits corporels, huiles nourrissantes, gommages naturels. Prenez soin de votre peau de la tête aux pieds.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Nutrition profonde</span>
+                            <span class="badge">Textures soyeuses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFF5E5, #FFFAF0);">
+                        <i class="fas fa-spa" style="color: #D4A574;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Bien-être & Aromathérapie</h3>
+                        <p>Huiles essentielles, baumes relaxants, sels de bain. Pour des moments de détente au quotidien.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Relaxation</span>
+                            <span class="badge">Aromathérapie</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" onclick="showPage('produits')" class="subpage-link">
+                    <i class="fas fa-arrow-left"></i> Retour aux produits
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sous-page: Gamme Homme -->
+    <div id="page-gamme-homme" class="page-content hidden">
+        <section>
+            <h2><i class="fas fa-male"></i> Gamme Homme</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #E5F0FF, #F0F5FF);">
+                        <i class="fas fa-cut" style="color: #4169E1;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Rasage Naturel</h3>
+                        <p>Mousses, savons de rasage et après-rasages bio. Pour un rasage confortable sans irritations.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Anti-irritation</span>
+                            <span class="badge">Apaisant</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #F5E5D5, #FAF0E6);">
+                        <i class="fas fa-user-tie" style="color: #8B4513;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Soins de la Barbe</h3>
+                        <p>Huiles, baumes et shampoings spéciaux barbe. Pour une barbe douce, disciplinée et en pleine santé.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Nutrition</span>
+                            <span class="badge">Discipline</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #E8F5E6, #F0FAF0);">
+                        <i class="fas fa-pump-soap" style="color: #2E7D32;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Hygiène & Douche</h3>
+                        <p>Gels douche tonifiants, déodorants naturels, savons solides. Fraîcheur et efficacité au naturel.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Fraîcheur</span>
+                            <span class="badge">Efficace 24h</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFF5E5, #FFFBF0);">
+                        <i class="fas fa-sun" style="color: #FF8C00;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Hydratation Visage</h3>
+                        <p>Crèmes hydratantes, sérums énergisants, contours des yeux. Pour une peau fraîche et reposée.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Hydratation</span>
+                            <span class="badge">Anti-fatigue</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" onclick="showPage('produits')" class="subpage-link">
+                    <i class="fas fa-arrow-left"></i> Retour aux produits
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sous-page: Gamme Enfant -->
+    <div id="page-gamme-enfant" class="page-content hidden">
+        <section>
+            <h2><i class="fas fa-child"></i> Gamme Enfant</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFE5F0, #FFF0F7);">
+                        <i class="fas fa-shower" style="color: #FF69B4;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Shampoings Doux</h3>
+                        <p>Formules sans larmes, hypoallergéniques et démêlantes. Pour des cheveux doux et faciles à coiffer.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Sans larmes</span>
+                            <span class="badge">Démêlant</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #E5F5FF, #F0FAFF);">
+                        <i class="fas fa-bath" style="color: #00BFFF;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gels Douche Naturels</h3>
+                        <p>Nettoyants doux aux extraits naturels. Respectent le pH délicat de la peau des enfants.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">PH neutre</span>
+                            <span class="badge">Douceur extrême</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFFACD, #FFFFF0);">
+                        <i class="fas fa-sun-plant-wilt" style="color: #FFD700;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Protection Solaire</h3>
+                        <p>Crèmes solaires haute protection, résistantes à l'eau. Filtres minéraux naturels pour protéger leur peau.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">SPF 50+</span>
+                            <span class="badge">Résistant eau</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #F0E5FF, #F8F0FF);">
+                        <i class="fas fa-mortar-pestle" style="color: #9370DB;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Soins & Hydratation</h3>
+                        <p>Crèmes corporelles, baumes réparateurs, stick lèvres. Pour prendre soin de leur peau au quotidien.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Réparateur</span>
+                            <span class="badge">Hypoallergénique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" onclick="showPage('produits')" class="subpage-link">
+                    <i class="fas fa-arrow-left"></i> Retour aux produits
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sous-page: Gamme Bébé -->
+    <div id="page-gamme-bebe" class="page-content hidden">
+        <section>
+            <h2><i class="fas fa-baby"></i> Gamme Bébé</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFF0F5, #FFF5FA);">
+                        <i class="fas fa-heart" style="color: #FFB6C1;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Crèmes Protectrices</h3>
+                        <p>Crèmes change, baumes pour le siège, cold cream. Protection maximale contre les rougeurs et irritations.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Anti-rougeurs</span>
+                            <span class="badge">0% parfum</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #E8F5E8, #F0FAF0);">
+                        <i class="fas fa-hand-sparkles" style="color: #90EE90;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Lingettes Bio</h3>
+                        <p>Lingettes biodégradables à l'eau micellaire bio. Douces et respectueuses, parfaites pour les peaux sensibles.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Biodégradables</span>
+                            <span class="badge">Ultra-douces</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #E0F2F7, #F0F8FA);">
+                        <i class="fas fa-water" style="color: #87CEEB;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Bain & Toilette</h3>
+                        <p>Gels lavants sans savon, eaux nettoyantes, shampoings extra-doux. L'hygiène tout en douceur pour bébé.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Sans savon</span>
+                            <span class="badge">Testé pédiatre</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #FFFAF0, #FFFFF5);">
+                        <i class="fas fa-baby-carriage" style="color: #FFE4B5;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Massage & Bien-être</h3>
+                        <p>Huiles de massage, laits hydratants, eaux de toilette. Pour des moments de complicité et de douceur.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">Massage</span>
+                            <span class="badge">Parfum délicat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="background: var(--light-green); padding: 2rem; border-radius: 15px; margin-top: 3rem; text-align: center;">
+                <h3 style="color: var(--primary-green); margin-bottom: 1rem;">
+                    <i class="fas fa-shield-alt"></i> Sécurité & Qualité
+                </h3>
+                <p style="font-size: 1.1rem;">
+                    Tous nos produits pour bébé sont testés sous contrôle pédiatrique et dermatologique. 
+                    Formules minimalistes, sans allergènes, sans perturbateurs endocriniens. 
+                    La sécurité de votre bébé est notre priorité absolue.
+                </p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" onclick="showPage('produits')" class="subpage-link">
+                    <i class="fas fa-arrow-left"></i> Retour aux produits
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" onclick="showPage('accueil')">Accueil</a>
+                <a href="#" onclick="showPage('situation')">Situation</a>
+                <a href="#" onclick="showPage('historique')">Historique</a>
+                <a href="#" onclick="showPage('fournisseurs')">Fournisseurs</a>
+                <a href="#" onclick="showPage('produits')">Produits</a>
+                <a href="#" onclick="showPage('contact')">Contact</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.9;">
+                <i class="fas fa-leaf"></i> Bio Cosmétique - La beauté au naturel, pour toute la famille
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                15 Rue de l'Écologie, 81100 Castres | 05 63 00 11 22 | contact@cessbio.fr
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">
+                © 2025 Bio Cosmétique - Tous droits réservés
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+
+        // Gestion du menu mobile
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // Gestion des pages
+        function showPage(pageId) {
+            // Fermer le menu mobile si ouvert
+            const nav = document.getElementById('mainNav');
+            nav.classList.remove('active');
+
+            // Cacher toutes les pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Afficher la page demandée
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                
+                // Scroll vers le haut
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+
+                // Mettre à jour l'URL (optionnel, pour l'historique)
+                if (history.pushState) {
+                    history.pushState(null, null, '#' + pageId);
+                }
+            }
+        }
+
+        // Gestion du carrousel
+        function showSlide(n) {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            if (n >= slides.length) {
+                currentSlide = 0;
+            }
+            if (n < 0) {
+                currentSlide = slides.length - 1;
+            }
+
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        // Auto-play du carrousel
+        function autoPlayCarousel() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        // Démarrer l'auto-play toutes les 5 secondes
+        setInterval(autoPlayCarousel, 5000);
+
+        // Gestion de l'historique du navigateur
+        window.addEventListener('popstate', function(event) {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showPage(hash);
+            } else {
+                showPage('accueil');
+            }
+        });
+
+        // Initialisation au chargement
+        window.addEventListener('DOMContentLoaded', function() {
+            // Vérifier s'il y a un hash dans l'URL
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showPage(hash);
+            } else {
+                showPage('accueil');
+            }
+
+            // Animation au scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(20px)';
+                        
+                        setTimeout(() => {
+                            entry.target.style.transition = 'all 0.6s ease';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 100);
+                    }
+                });
+            }, observerOptions);
+
+            // Observer les cartes de produits et autres éléments
+            document.querySelectorAll('.product-card, .supplier-card, .timeline-item, .contact-card, .offer-card, .benefit-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Animation du header au scroll
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                const header = document.querySelector('header');
+
+                if (currentScroll > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.15)';
+                } else {
+                    header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                }
+
+                lastScroll = currentScroll;
+            });
+        });
+
+        // Gestion du clic sur les liens de navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                showPage(page);
+            });
+        });
+
+        // Empêcher le comportement par défaut des liens avec onclick
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' && e.target.hasAttribute('onclick')) {
+                e.preventDefault();
+            }
+        });
+
+        // Animation des chiffres (compteur)
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.textContent = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Effet parallaxe sur le hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = 'translateY(' + (scrolled * 0.5) + 'px)';
+            }
+        });
+
+        // Gestion du responsive - fermer le menu au clic sur un lien
+        if (window.innerWidth <= 968) {
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    const nav = document.getElementById('mainNav');
+                    nav.classList.remove('active');
+                });
+            });
+        }
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Lazy loading des images (si vous ajoutez de vraies images)
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.classList.add('loaded');
+                            observer.unobserve(img);
+                        }
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Easter egg - animation spéciale sur le logo
+        let clickCount = 0;
+        document.querySelector('.logo').addEventListener('click', function() {
+            clickCount++;
+            if (clickCount === 5) {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = 'spin 1s ease';
+                }, 10);
+                clickCount = 0;
+                
+                // Confettis virtuels
+                createConfetti();
+            }
+        });
+
+        function createConfetti() {
+            const colors = ['#6BBF59', '#F5F5DC', '#A67B5B'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-20px';
+                confetti.style.opacity = '1';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '10000';
+                confetti.style.borderRadius = '50%';
+                document.body.appendChild(confetti);
+
+                const fall = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                fall.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Animation CSS pour le spin
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Console Easter Egg
+        console.log('%c🌿 Bio Cosmétique 🌿', 'color: #6BBF59; font-size: 24px; font-weight: bold;');
+        console.log('%cLa beauté au naturel, pour toute la famille', 'color: #A67B5B; font-size: 14px; font-style: italic;');
+        console.log('%cSite développé avec ❤️ et 🌱', 'color: #333; font-size: 12px;');
+    </script>
+</body>
+</html>
